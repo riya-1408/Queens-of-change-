@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Queens Of Change Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#FAFAF8;
+  --bg2:#F3F0EB;
+  --text:#1A1410;
+  --text2:#6B6560;
+  --card:#FFFFFF;
+  --border:rgba(0,0,0,0.08);
+  --shadow:rgba(0,0,0,0.06);
+  --crown:#C9963A;
+  --crimson:#9B1B30;
+  --rose:#E8748A;
+  --accent:#7B2D8B;
+  --hero-bg:linear-gradient(135deg,#1A0A24 0%,#3D1040 45%,#6B1E52 100%);
+}
+[data-theme="dark"]{
+  --bg:#0F0A14;
+  --bg2:#1A1020;
+  --text:#F5F0EB;
+  --text2:#A09890;
+  --card:#1E1428;
+  --border:rgba(255,255,255,0.08);
+  --shadow:rgba(0,0,0,0.3);
+  --hero-bg:linear-gradient(135deg,#0A0510 0%,#1E0825 45%,#3D1040 100%);
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;
+  background:rgba(26,10,36,0.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,150,58,0.15);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;color:#fff;
+  text-decoration:none;display:flex;align-items:center;gap:.5rem;
+}
+.nav-logo .crown{font-size:1.4rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--crown);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-toggle{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.theme-toggle:hover{background:rgba(255,255,255,0.2);}
+.nav-donate{
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;padding:.5rem 1.2rem;border-radius:50px;
+  text-decoration:none;font-size:.82rem;font-weight:600;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 14px rgba(155,27,48,0.4);
+}
+.nav-donate:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(155,27,48,0.5);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:22px;height:2px;background:#fff;display:block;transition:.3s;}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;
+  background:var(--hero-bg);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:7rem 2rem 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{
+  position:absolute;width:2px;height:2px;background:var(--crown);border-radius:50%;
+  animation:twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0);}50%{opacity:1;transform:scale(1.5);}}
+
+.hero-glow{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(155,27,48,0.25) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.15);}}
+
+.hero-inner{position:relative;z-index:1;max-width:820px;}
+.hero-crown{font-size:3.5rem;animation:crownDrop .8s cubic-bezier(.22,1,.36,1) both;margin-bottom:1rem;}
+@keyframes crownDrop{from{transform:translateY(-40px) rotate(-10deg);opacity:0;}to{transform:none;opacity:1;}}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,7vw,5.5rem);
+  font-weight:700;line-height:1.05;color:#fff;
+}
+.hero-title .word{display:inline-block;overflow:hidden;}
+.hero-title .word span{display:inline-block;animation:wordUp .9s cubic-bezier(.22,1,.36,1) both;}
+.hero-title .word:nth-child(1) span{animation-delay:.15s;}
+.hero-title .word:nth-child(2) span{animation-delay:.3s;color:var(--crown);}
+.hero-title .word:nth-child(3) span{animation-delay:.45s;}
+.hero-title .word:nth-child(4) span{animation-delay:.6s;color:var(--rose);font-style:italic;}
+@keyframes wordUp{from{transform:translateY(110%);opacity:0;}to{transform:none;opacity:1;}}
+
+.hero-tagline{
+  margin-top:1.5rem;
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:rgba(255,255,255,0.7);line-height:1.7;max-width:560px;margin-inline:auto;
+  animation:fadeUp 1s .9s ease both;
+}
+.hero-actions{
+  margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 1s 1.1s ease both;
+}
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0;}to{transform:none;opacity:1;}}
+.btn-hero-primary{
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;padding:.9rem 2.25rem;border-radius:50px;
+  text-decoration:none;font-weight:600;font-size:1rem;
+  box-shadow:0 6px 24px rgba(155,27,48,0.45);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(155,27,48,0.55);}
+.btn-hero-secondary{
+  background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.35);
+  color:#fff;padding:.9rem 2.25rem;border-radius:50px;
+  text-decoration:none;font-weight:500;font-size:1rem;
+  transition:background .2s,border-color .2s;
+}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.18);border-color:#fff;}
+
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:rgba(255,255,255,0.4);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  animation:fadeUp 1s 1.5s ease both;
+}
+.scroll-dot{width:6px;height:6px;border-radius:50%;background:var(--crown);animation:bounce 1.5s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ── BAND ── */
+.impact-band{
+  background:linear-gradient(135deg,var(--crimson),var(--accent),#C9963A);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.band-item{padding:2.25rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.15);}
+.band-item:last-child{border-right:none;}
+.band-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:#fff;}
+.band-label{font-size:.75rem;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;}
+
+/* ── SECTIONS COMMON ── */
+section{padding:6rem 2rem;}
+.container{max-width:1100px;margin-inline:auto;}
+.section-label{display:inline-block;color:var(--crown);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:1.25rem;}
+.section-title em{font-style:italic;color:var(--crimson);}
+.section-body{color:var(--text2);line-height:1.85;font-size:.97rem;}
+.section-body p+p{margin-top:1rem;}
+
+/* ── ABOUT ── */
+#about .container{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-img-wrap{position:relative;border-radius:24px;overflow:visible;}
+.about-img-wrap img{
+  width:100%;display:block;border-radius:24px;
+  aspect-ratio:4/5;object-fit:cover;
+  box-shadow:0 30px 80px var(--shadow);
+}
+.about-frame{
+  position:absolute;inset:-12px;border-radius:30px;
+  border:2px solid var(--crown);opacity:.35;pointer-events:none;
+  animation:frameSpin 8s linear infinite;
+}
+@keyframes frameSpin{0%{border-radius:30px;}25%{border-radius:40px 30px 40px 30px;}50%{border-radius:30px;}75%{border-radius:30px 40px 30px 40px;}100%{border-radius:30px;}}
+
+.about-badge{
+  position:absolute;bottom:-20px;left:-20px;
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;padding:1rem 1.25rem;border-radius:16px;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;text-align:center;
+  box-shadow:0 8px 28px rgba(155,27,48,0.4);border:3px solid var(--bg);
+  line-height:1.2;
+}
+.about-badge small{display:block;font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:400;opacity:.85;letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem;}
+
+.values{margin-top:2rem;display:flex;flex-direction:column;gap:.85rem;}
+.value-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:.9rem 1.1rem;border-radius:12px;
+  background:var(--bg2);border-left:3px solid var(--crimson);
+  transition:transform .2s;
+}
+.value-item:hover{transform:translateX(5px);}
+.value-icon{font-size:1.3rem;flex-shrink:0;}
+.value-text strong{display:block;font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:.1rem;}
+.value-text span{font-size:.8rem;color:var(--text2);}
+
+/* ── MISSION QUOTE ── */
+#mission{
+  background:var(--hero-bg);
+  text-align:center;color:#fff;
+  position:relative;overflow:hidden;
+}
+#mission::before{
+  content:'♛';position:absolute;font-size:28rem;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  color:rgba(255,255,255,0.03);pointer-events:none;
+}
+.mission-inner{max-width:720px;margin-inline:auto;position:relative;}
+.mission-q{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.5;color:#fff;
+}
+.mission-q::before,.mission-q::after{color:var(--crown);font-size:3.5rem;line-height:0;vertical-align:-.8rem;}
+.mission-q::before{content:'\201C';margin-right:.2rem;}
+.mission-q::after{content:'\201D';margin-left:.2rem;}
+.mission-attr{margin-top:1.5rem;color:rgba(255,255,255,0.45);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── PROGRAMS ── */
+#programs{background:var(--bg2);}
+#programs .container>p{color:var(--text2);max-width:520px;margin-top:-.5rem;margin-bottom:3rem;line-height:1.7;}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.prog-card{
+  background:var(--card);border-radius:20px;padding:2rem;
+  border:1px solid var(--border);
+  box-shadow:0 4px 20px var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.prog-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--crimson),var(--accent));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.prog-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px var(--shadow);}
+.prog-card:hover::after{transform:scaleX(1);}
+.prog-icon{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,rgba(155,27,48,.12),rgba(123,45,139,.12));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.1rem;}
+.prog-card h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:.5rem;}
+.prog-card p{font-size:.84rem;color:var(--text2);line-height:1.7;}
+
+/* ── TEAM ── */
+#team .container{text-align:center;}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.team-card{
+  background:var(--card);border-radius:20px;padding:2rem 1.5rem;
+  border:1px solid var(--border);box-shadow:0 4px 20px var(--shadow);
+  transition:transform .25s;
+}
+.team-card:hover{transform:translateY(-4px);}
+.team-avatar{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.8rem;
+}
+.team-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--text);}
+.team-card .role{font-size:.78rem;color:var(--crown);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:.2rem 0 .6rem;}
+.team-card p{font-size:.8rem;color:var(--text2);line-height:1.6;}
+
+/* ── VOLUNTEER ── */
+#volunteer{
+  background:linear-gradient(135deg,#FFF5F7,var(--bg));
+  text-align:center;
+}
+[data-theme="dark"] #volunteer{background:linear-gradient(135deg,#1A0810,var(--bg));}
+.volunteer-inner{max-width:680px;margin-inline:auto;}
+.volunteer-inner .section-body{max-width:500px;margin-inline:auto;margin-bottom:2.5rem;}
+.big-btn{
+  display:inline-flex;align-items:center;gap:.75rem;
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;padding:1.1rem 3rem;border-radius:50px;
+  text-decoration:none;font-weight:700;font-size:1.1rem;
+  box-shadow:0 8px 30px rgba(155,27,48,.4);
+  transition:transform .2s,box-shadow .2s;
+  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+.big-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px rgba(155,27,48,.5);}
+.big-btn .arrow{transition:transform .2s;}
+.big-btn:hover .arrow{transform:translateX(4px);}
+
+.vol-options{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}
+.vol-opt{
+  background:var(--card);border-radius:16px;padding:1.5rem;
+  border:1px solid var(--border);
+  transition:border-color .2s,transform .2s;
+}
+.vol-opt:hover{border-color:var(--crimson);transform:translateY(-3px);}
+.vol-opt span{font-size:1.8rem;}
+.vol-opt h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--text);margin:.5rem 0 .2rem;}
+.vol-opt p{font-size:.78rem;color:var(--text2);line-height:1.5;}
+
+/* ── EMAIL FORM ── */
+.email-form{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
+.email-input{
+  padding:.85rem 1.25rem;border-radius:50px;font-size:.95rem;
+  border:2px solid var(--border);background:var(--card);color:var(--text);
+  font-family:'DM Sans',sans-serif;width:260px;outline:none;
+  transition:border-color .2s;
+}
+.email-input:focus{border-color:var(--crimson);}
+.email-btn{
+  padding:.85rem 2rem;border-radius:50px;
+  background:var(--crown);color:#fff;border:none;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.email-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,150,58,.4);}
+
+/* ── FOOTER ── */
+footer{background:#0A0510;color:rgba(255,255,255,.6);padding:4rem 2rem 2rem;}
+.footer-inner{
+  max-width:1100px;margin-inline:auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.footer-brand .logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;
+  color:#fff;display:flex;align-items:center;gap:.4rem;margin-bottom:1rem;
+}
+.footer-brand p{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.45);max-width:270px;}
+.footer-col h5{color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.footer-col ul a:hover{color:var(--gold);}
+.footer-bottom{
+  max-width:1100px;margin-inline:auto;margin-top:2rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  font-size:.77rem;color:rgba(255,255,255,.25);
+}
+.socials{display:flex;gap:.6rem;}
+.socials a{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;
+  transition:background .2s,color .2s;
+}
+.socials a:hover{background:var(--crimson);color:#fff;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:linear-gradient(135deg,var(--crimson),var(--accent));
+  color:#fff;padding:1rem 1.5rem;border-radius:14px;
+  font-size:.88rem;font-weight:500;
+  box-shadow:0 8px 32px rgba(155,27,48,.4);
+  transform:translateY(100px);opacity:0;
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.toast.show{transform:none;opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .impact-band{grid-template-columns:repeat(2,1fr);}
+  .band-item:nth-child(2){border-right:none;}
+  #about .container{grid-template-columns:1fr;gap:3rem;}
+  .about-img-wrap{max-width:400px;margin-inline:auto;}
+  .programs-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .vol-options{grid-template-columns:1fr 1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1/-1;}
+}
+@media(max-width:600px){
+  .nav-links{
+    display:none;flex-direction:column;gap:1.5rem;
+    position:fixed;inset:0;background:rgba(10,5,16,.97);
+    align-items:center;justify-content:center;font-size:1.3rem;z-index:200;
+  }
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .nav-donate{display:none;}
+  .programs-grid,.team-grid,.vol-options{grid-template-columns:1fr;}
+  .impact-band{grid-template-columns:1fr 1fr;}
+  .footer-inner{grid-template-columns:1fr;gap:2rem;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home"><span class="crown">♛</span> Queens Of Change</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#programs" onclick="closeMenu()">Programs</a></li>
+    <li><a href="#team" onclick="closeMenu()">Team</a></li>
+    <li><a href="#volunteer" onclick="closeMenu()">Volunteer</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    <a class="nav-donate" href="#volunteer">Donate ♛</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-crown">♛</div>
+    <h1 class="hero-title">
+      <span class="word"><span>Queens</span></span>&nbsp;
+      <span class="word"><span>Of</span></span>&nbsp;
+      <span class="word"><span>Change</span></span>&nbsp;
+      <span class="word"><span>Foundation</span></span>
+    </h1>
+    <p class="hero-tagline">Crowning every woman with the dignity, power, and opportunity she deserves — because every woman is royalty.</p>
+    <div class="hero-actions">
+      <a href="#volunteer" class="btn-hero-primary">Join the Movement ♛</a>
+      <a href="#about" class="btn-hero-secondary">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- IMPACT BAND -->
+<div class="impact-band">
+  <div class="band-item reveal">
+    <div class="band-num" data-target="8500">0</div>
+    <div class="band-label">Women Empowered</div>
+  </div>
+  <div class="band-item reveal">
+    <div class="band-num" data-target="36">0</div>
+    <div class="band-label">Cities Reached</div>
+  </div>
+  <div class="band-item reveal">
+    <div class="band-num" data-target="240">0</div>
+    <div class="band-label">Volunteers</div>
+  </div>
+  <div class="band-item reveal">
+    <div class="band-num" data-target="12">0</div>
+    <div class="band-label">Years of Impact</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-img-wrap reveal">
+      <div class="about-frame"></div>
+      <img
+        src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=700&q=80&auto=format&fit=crop"
+        alt="Women leaders — Queens Of Change Foundation"
+        loading="lazy"
+      />
+      <div class="about-badge">
+        ♛<br/>Since<br/>2012<br/><small>Changing Lives</small>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Born to lift<br/><em>every queen</em></h2>
+      <div class="section-body">
+        <p>Queens Of Change Foundation was established in 2012 with one unwavering belief: that every woman — regardless of her background, education, or circumstance — carries within her the power to lead, create, and inspire.</p>
+        <p>We work at the grassroots level, combining mentorship, skill-building, and community networks to help women discover their crown and wear it with confidence.</p>
+      </div>
+      <div class="values">
+        <div class="value-item">
+          <span class="value-icon">👑</span>
+          <div class="value-text">
+            <strong>Dignity in Every Dream</strong>
+            <span>We honour each woman's unique journey without judgment</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">🔥</span>
+          <div class="value-text">
+            <strong>Courage to Change</strong>
+            <span>We ignite the spark that turns fear into forward motion</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon">🤝</span>
+          <div class="value-text">
+            <strong>Community as Crown</strong>
+            <span>We build sisterhood networks that sustain long-term growth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION QUOTE -->
+<section id="mission">
+  <div class="mission-inner reveal">
+    <p class="mission-q">A woman with a crown doesn't wait for permission — she builds the table, sets the chairs, and invites the world to sit.</p>
+    <p class="mission-attr">— Queens Of Change Foundation</p>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <span class="section-label reveal">What We Do</span>
+    <h2 class="section-title reveal">Programs that <em>crown futures</em></h2>
+    <p class="reveal">Six pillars designed to meet women where they are and take them where they deserve to be.</p>
+    <div class="programs-grid">
+      <div class="prog-card reveal">
+        <div class="prog-icon">🎓</div>
+        <h3>Scholarship Queens</h3>
+        <p>Need and merit-based grants ensuring no girl drops out due to financial barriers.</p>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">💻</div>
+        <h3>Digital Crown</h3>
+        <p>Tech literacy and coding workshops opening doors in the digital economy for women from all backgrounds.</p>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">🌱</div>
+        <h3>Rise & Build</h3>
+        <p>Entrepreneurship bootcamps, mentorship, and seed funding for women-led micro-businesses.</p>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">🧠</div>
+        <h3>Mind Matters</h3>
+        <p>Mental health circles and trained counselors helping women rebuild resilience and self-worth.</p>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">📢</div>
+        <h3>Lead Out Loud</h3>
+        <p>Public speaking, civic leadership, and advocacy training for the next generation of queens.</p>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">⚗️</div>
+        <h3>STEM Royals</h3>
+        <p>Girls-only science and math clubs paired with industry mentors to spark lifelong curiosity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <span class="section-label reveal">Meet the Team</span>
+    <h2 class="section-title reveal">The <em>queens</em> behind the crown</h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">A</div>
+        <h4>Anika Sharma</h4>
+        <div class="role">Founder & CEO</div>
+        <p>A former social worker turned changemaker, Anika has spent 15 years advocating for women's rights across South Asia.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">P</div>
+        <h4>Priya Menon</h4>
+        <div class="role">Director of Programs</div>
+        <p>Priya designs and oversees all six flagship programs, ensuring every initiative creates measurable, lasting impact.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">R</div>
+        <h4>Rekha Joshi</h4>
+        <div class="role">Community Lead</div>
+        <p>Rekha builds the grassroots networks that connect women across cities, creating a sisterhood that uplifts all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="volunteer-inner">
+    <span class="section-label reveal">Get Involved</span>
+    <h2 class="section-title reveal">Ready to wear<br/><em>your crown?</em></h2>
+    <div class="section-body reveal">
+      <p>Whether you teach, mentor, donate, or simply share our story — your contribution adds a jewel to someone's crown. Join 240+ volunteers making a real difference.</p>
+    </div>
+
+    <div class="reveal">
+      <a href="#" class="big-btn" onclick="handleDonate(event)">
+        ♛ Donate Now <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="email-form reveal">
+      <input class="email-input" type="email" id="emailInput" placeholder="Your email to volunteer" aria-label="Email"/>
+      <button class="email-btn" onclick="handleVolunteer()">Join Us ♛</button>
+    </div>
+
+    <div class="vol-options">
+      <div class="vol-opt reveal">
+        <span>🏫</span>
+        <h4>Teach & Mentor</h4>
+        <p>Share skills in our centres — from coding to cooking to confidence.</p>
+      </div>
+      <div class="vol-opt reveal">
+        <span>📣</span>
+        <h4>Be an Ambassador</h4>
+        <p>Bring Queens Of Change to your college, company, or community.</p>
+      </div>
+      <div class="vol-opt reveal">
+        <span>💛</span>
+        <h4>Donate</h4>
+        <p>Every rupee funds scholarships, kits, and training for real queens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">♛ Queens Of Change</div>
+      <p>A registered non-profit empowering women and girls through education, skills, and sisterhood across India since 2012.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigate</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@queensofchange.org">hello@queensofchange.org</a></li>
+        <li><a href="tel:+911234567890">+91 123 456 7890</a></li>
+        <li><a href="#">Mumbai, Maharashtra, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Queens Of Change Foundation. All rights reserved.</span>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">𝕀</a>
+      <a href="#" aria-label="Twitter">𝕏</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Facebook">f</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Particles
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// Dark mode
+const themeBtn=document.getElementById('themeBtn');
+const html=document.documentElement;
+const saved=localStorage.getItem('qoc-theme')||'light';
+html.setAttribute('data-theme',saved);
+themeBtn.textContent=saved==='dark'?'☀️':'🌙';
+themeBtn.addEventListener('click',()=>{
+  const t=html.getAttribute('data-theme')==='dark'?'light':'dark';
+  html.setAttribute('data-theme',t);
+  themeBtn.textContent=t==='dark'?'☀️':'🌙';
+  localStorage.setItem('qoc-theme',t);
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.background=
+    window.scrollY>60?'rgba(10,5,16,.97)':'rgba(26,10,36,.9)';
+});
+
+// Mobile menu
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open');}
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*70);
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+reveals.forEach(el=>ro.observe(el));
+
+// Counters
+const band=document.querySelector('.impact-band');
+let counted=false;
+const co=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('.band-num[data-target]').forEach(el=>{
+      const target=+el.dataset.target;
+      let cur=0;
+      const step=target/60;
+      const t=setInterval(()=>{
+        cur=Math.min(cur+step,target);
+        const val=Math.round(cur);
+        el.textContent=target>=1000?(val>=1000?Math.round(val/100)/10+'K+':val):val+(target>=100?'+':'');
+        if(cur>=target)clearInterval(t);
+      },25);
+    });
+  }
+},{threshold:.5});
+co.observe(band);
+
+// Toast helper
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// Volunteer
+function handleVolunteer(){
+  const inp=document.getElementById('emailInput');
+  if(!inp.value||!inp.value.includes('@')){inp.style.borderColor='#9B1B30';inp.focus();return;}
+  inp.style.borderColor='';inp.value='';
+  showToast('🎉 Welcome, Queen! We\'ll reach out soon.');
+}
+
+// Donate button
+function handleDonate(e){
+  e.preventDefault();
+  showToast('♛ Redirecting to donation page...');
+}
+</script>
+</body>
+</html>
